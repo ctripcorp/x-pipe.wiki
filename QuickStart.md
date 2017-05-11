@@ -71,7 +71,7 @@ Console 配置了一个集群：cluster1，主机房在 `jq`，包含两个分�
 在分片 shard1 中：  
 * 在金桥机房有两个 Redis: 127.0.0.1:6379, 127.0.0.1:6479  
 * 在金桥机房有两个 Redis: 127.0.0.1:6579, 127.0.0.1:6679
-
+[[img/xpipe_console_example.png]]
 <a name="启动-redis"></a>
 ### 启动 Redis
 1. 在本地 `jq` 机房启动两个 Redis，分别监听在端口: 6379 6479，其中 6479 的 Redis 是 6379 的 Redis 的 slave，模拟主机房
