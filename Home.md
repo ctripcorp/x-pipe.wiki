@@ -1,1 +1,1 @@
-Welcome to the x-pipe wiki!
+[快速入门](QuickStart)
