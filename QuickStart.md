@@ -71,6 +71,8 @@ Console 配置了一个集群：cluster1，主机房在 `jq`，包含两个分�
 在分片 shard1 中：  
 * 在金桥机房有两个 Redis: 127.0.0.1:6379, 127.0.0.1:6479  
 * 在金桥机房有两个 Redis: 127.0.0.1:6579, 127.0.0.1:6679
+
+启动后Console示例：   
 [[img/xpipe_console_example.png]]
 <a name="启动-redis"></a>
 ### 启动 Redis
