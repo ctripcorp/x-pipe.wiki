@@ -28,7 +28,7 @@
     mvn clean install -Plocal,package -DskipTests
 看到如下输出，代表打包成功：
 
-     [INFO] ------------------------------------------------------------------------
+    [INFO] ------------------------------------------------------------------------
     [INFO] Reactor Summary:
     [INFO]
     [INFO] xpipe-parent ....................................... SUCCESS [3.613 s]
@@ -51,7 +51,7 @@
 # 配置
 <a name="基础依赖"></a>
 ## 基础依赖
-由于服务依赖于 Zookeeper，假设 Zookeeper 地址为 `127.0.0.1:2181`
+由于服务依赖于 Zookeeper，在每个机房需要有对应的Zookeeper集群  
 假设目前存在两个机房：jq、oy
 
 <a name="console"></a>
@@ -94,7 +94,7 @@ Console 包解压缩之后，可以看到 `console/sql` 目录，目录下面存
 - metaserver.id  
     当前 meta server 的 id，支持一个数据中心多个 meta server，不同 meta server 需要对应不同 id
 - zk.address  
-    当前数据中心 Zookeeper 地址，假设为 127.0.0.1:2181
+    当前数据中心 Zookeeper 地址
 - zk.namespace  
     Zookeeper 命名空间
 - console.address  
@@ -137,8 +137,9 @@ Console 包解压缩之后，可以看到 `console/sql` 目录，目录下面存
 # 启动
 <a name="启动-zookeeper"></a>
 ## 启动 Zookeeper
-    请在 https://zookeeper.apache.org / 下载 zookeeper 3.4.8 版本，并且启动
-    本地启动端口：2181
+请在 https://zookeeper.apache.org / 下载 zookeeper 3.4.8 版本  
+每个数据中心需要对应一个单独的Zookeeper集群
+
 <a name="启动-console"></a>
 ## 启动 Console
 进入解压缩后的目录，运行 `scripts/startup.sh` 脚本
