@@ -3,6 +3,7 @@
 - [项目导入](#项目导入)
     - [项目代码简介](#项目代码简介)
     - [依赖的 maven 仓库 jar 包位置](#依赖的-maven-仓库-jar-包位置)
+    - [某些类无法找到问题处理](#某些类无法找到问题处理)
     - [cat 依赖](#cat-依赖)
 - [代码编译](#代码编译)
 - [启动](#启动)
@@ -30,16 +31,34 @@
     - package 负责项目打包
 * services 此目录主要放置各个公司依赖的服务实现，其它公司的用户可以实现相关接口，将服务替换为公司内部服务
     + ctrip-service 携程相关的服务实现，比如配置、SSO 等
+    + local-service 默认实现，支持本地文件配置、数据源配置
 
 <a name="依赖的-maven-仓库-jar-包位置"></a>
 ## 依赖的 maven 仓库 jar 包位置
 1. XPipe 所有携程相关的 maven 依赖放置在项目 mvn_repo 分支下  
     git checkout mvn_repo
 1. 将依赖拷贝到本地 maven 仓库  
+
+<a name="某些类无法找到问题处理"></a>
+## 某些类无法找到问题处理
+
+- 在导入项目后，可能会发生某些类无法找到的现象  
+
+    `import com.ctrip.xpipe.redis.core.entity.ClusterMeta;`  
+    `import com.ctrip.xpipe.redis.core.entity.KeeperMeta;`  
+    `import com.ctrip.xpipe.redis.core.entity.RedisMeta;`
+
+- 问题原因  
+    这些类是mvn编译时自动生成的，需要先执行命令：`mvn install -DskipTests`  
+    生成类所在目录：  
+        `redis/redis-core/target/generated-sources/dal-model`  
+        `redis/redis-console/target/generated-sources/dal-jdbc`
+
 <a name="cat-依赖"></a>
 ## cat 依赖
 XPipe 依赖 [CAT](https://github.com/ctripcorp/cat)      作为其监控系统，如果没有部署 CAT，请在启动时加入参数：  
 `-Dcat.client.enabled=false`
+
 
 <a name="代码编译"></a>
 # 代码编译
