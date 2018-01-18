@@ -24,9 +24,14 @@
 * core 所有工程相关的底层依赖
 * redis
     - redis-core          redis 相关核心依赖
-    - redis-console       管理控制台
-    - redis-keeper        Keeper 相关
-    - redis-meta          MetaServer 相关
+    - redis-console       管理控制台  
+    console主要负责整个系统元信息的管理，比如cluster、shard、redis、keeper。并且提供系统监控、报警等功能。
+    - redis-keeper        Keeper 相关  
+    keeper主要实现redis数据复制协议，向redis master请求数据，并且将数据传播至slave，用于缓存redis复制日志以及rdb数据。  
+    Keeper container是keeper的容器，一个Keeper Container内部可以放多个逻辑的keeper。
+    - redis-meta          MetaServer 相关  
+    meta server主要有两部分功能，一部分是和console交互，当console配置信息变化时，meta server调用keeper container以及keeper相关的接口，执行这部分变化。  
+    第二部分是管理单机房内的所有 keeper、Redis的 状态，并对异常状态进行纠正。
     - redis-integration-test    集成测试相关用例
     - package 负责项目打包
 * services 此目录主要放置各个公司依赖的服务实现，其它公司的用户可以实现相关接口，将服务替换为公司内部服务
