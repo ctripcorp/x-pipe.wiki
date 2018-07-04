@@ -18,6 +18,7 @@
     - [启动 Console](#启动-console)
     - [启动 Meta Server](#启动-meta-server)
     - [启动 Keeper Container](#启动-keeper-container)
+- [单机启动注意](#单机启动注意)
 
 <!-- /MarkdownTOC -->
 
@@ -151,3 +152,29 @@ Console 包解压缩之后，可以看到 `console/sql` 目录，目录下面存
 <a name="启动-keeper-container"></a>
 ## 启动 Keeper Container
 进入解压缩后的目录，运行 `scripts/startup.sh` 脚本
+
+<a name="单机启动注意"></a>
+# 单机启动注意
+<a name=""></a>
+单机启动时，默认Console、Meta Server、Keeper端口会有冲突，需要将不同服务启动在不同端口。  
+将服务启动在特定端口方法如下：  
+1. 建立文件夹，文件夹名格式“服务名_端口”，例如："metaserver_9747"  
+2. 将对应压缩包加压到上面建立的文件夹  
+3. 运行scripts/startup.sh脚本，此脚本自动会获取路径中的端口信息，在上面的例子中为"9747" 
+
+真正运行时，可以建立下面几个文件夹，并且将压缩包拷贝到对应目录：  
+
+- console   
+- metaserver_9747  
+    + 对应dc1 metaserver
+- metaserver_9748  
+    + 对应dc2 metaserver
+- keeper_7080  
+    + 对应dc1 keepercontainer
+- keeper_7081 
+    + 对应dc1 keepercontainer
+- keeper_7180  
+    + 对应dc2 keepercontainer
+- keeper_7181  
+    + 对应dc2 keepercontainer
+
