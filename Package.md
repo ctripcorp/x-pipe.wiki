@@ -14,6 +14,7 @@
         - [`oy` 机房配置](#oy-机房配置)
     - [Keeper Container](#keeper-container)
         - [配置文件](#配置文件)
+        - [KeeperContainer与Keeper之间关联](#keepercontainer与keeper之间关联)
 - [启动](#启动)
     - [启动 Zookeeper](#启动-zookeeper)
     - [启动 Console](#启动-console)
@@ -143,6 +144,24 @@ meta server依赖于console提供的机房meta信息，如果console初始化没
 - replication.store.dir  
     本地数据文件保存位置
 
+<a name="keepercontainer与keeper之间关联"></a>
+### KeeperContainer与Keeper之间关联
+
+注意：一个Keeper Container是一个容器，里面可以放多个keeper，用户只需要启动Keeper Container，Keeper由Meta Server自动增加、启动。  
+
+Keeper Container的端口参见`init_data.sql`中`insert into KEEPERCONTAINER_TBL`部分。  
+默认`init_data.sql`中定义的金桥机房Keeper Container端口：    
+
+- 7080
+- 7081
+- 7082
+
+默认`init_data.sql`中定义的欧阳机房Keeper Container端口：    
+
+- 7180
+- 7181
+- 7182
+
 <a name="启动"></a>
 # 启动
 <a name="启动-zookeeper"></a>
@@ -209,8 +228,11 @@ meta server依赖于console提供的机房meta信息，如果console初始化没
     + 对应dc1 keepercontainer
 - keeper_7081 
     + 对应dc1 keepercontainer
+- keeper_7082
+    + 对应dc1 keepercontainer
 - keeper_7180  
     + 对应dc2 keepercontainer
 - keeper_7181  
     + 对应dc2 keepercontainer
-
+- keeper_7182
+    + 对应dc2 keepercontainer
