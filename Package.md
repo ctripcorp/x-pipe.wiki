@@ -20,6 +20,8 @@
     - [启动 Meta Server](#启动-meta-server)
     - [启动 Keeper Container](#启动-keeper-container)
 - [单机启动注意](#单机启动注意)
+    - [MAC用户特别注意](#mac用户特别注意)
+    - [单机启动方式](#单机启动方式)
 
 <!-- /MarkdownTOC -->
 
@@ -162,6 +164,30 @@ meta server依赖于console提供的机房meta信息，如果console初始化没
 
 <a name="单机启动注意"></a>
 # 单机启动注意
+<a name="mac用户特别注意"></a>
+## MAC用户特别注意
+由于在启动脚本中我们会用到gun-sed，进行一些内容替换，使用前请安装gun-sed:  
+安装方式：
+    brew install gnu-sed
+
+并且确认安装后的sed版本是OK的：
+
+运行命令：`sed --version`，应该可以看到如下输出：
+
+    sed (GNU sed) 4.4
+    Copyright (C) 2017 Free Software Foundation, Inc.
+    License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>.
+    This is free software: you are free to change and redistribute it.
+    There is NO WARRANTY, to the extent permitted by law.
+
+    Written by Jay Fenlason, Tom Lord, Ken Pizzini,
+    and Paolo Bonzini.
+    GNU sed home page: <http://www.gnu.org/software/sed/>.
+    General help using GNU software: <http://www.gnu.org/gethelp/>.
+    E-mail bug reports to: <bug-sed@gnu.org>.
+
+<a name="单机启动方式"></a>
+## 单机启动方式
 <a name=""></a>
 单机启动时，默认Console、Meta Server、Keeper端口会有冲突，需要将不同服务启动在不同端口。  
 将服务启动在特定端口方法如下：  
