@@ -6,6 +6,7 @@
     - [基础依赖](#基础依赖)
     - [Console](#console)
         - [DB 初始化脚本](#db-初始化脚本)
+        - [DB初始化数据](#db初始化数据)
         - [基础配置文件](#基础配置文件)
         - [数据源配置文件](#数据源配置文件)
     - [Meta Server](#meta-server)
@@ -63,7 +64,13 @@
 
 <a name="db-初始化脚本"></a>
 ### DB 初始化脚本
-Console 包解压缩之后，可以看到 `console/sql` 目录，目录下面存放数据库初始化脚本。
+Console 包解压缩之后，可以看到 `console/sql` 目录，目录下面存放数据库表结构初始化脚本: `xpipedemodbtables.sql`
+<a name="db初始化数据"></a>
+### DB初始化数据
+Console 包解压缩之后，可以看到 `console/sql` 目录，目录下面存放数据库初始化脚本: `init_data.sql`    
+meta server依赖于console提供的机房meta信息，如果console初始化没数据，可能会导致meta server**无法启动**。  
+建议运行此脚本，进行数据初始化操作。
+
 
 <a name="基础配置文件"></a>
 ### 基础配置文件
