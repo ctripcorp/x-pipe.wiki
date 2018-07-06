@@ -224,15 +224,15 @@ Keeper Container的端口参见`init_data.sql`中`insert into KEEPERCONTAINER_TB
     + 对应dc1 metaserver
 - metaserver_9748  
     + 对应dc2 metaserver
-- keeper_7080  
+- keepercontainer_7080  
     + 对应dc1 keepercontainer
-- keeper_7081 
+- keepercontainer_7081 
     + 对应dc1 keepercontainer
-- keeper_7082
+- keepercontainer_7082
     + 对应dc1 keepercontainer
-- keeper_7180  
+- keepercontainer_7180  
     + 对应dc2 keepercontainer
-- keeper_7181  
+- keepercontainer_7181  
     + 对应dc2 keepercontainer
-- keeper_7182
+- keepercontainer_7182
     + 对应dc2 keepercontainer
