@@ -16,12 +16,14 @@
         - [配置文件](#配置文件)
         - [KeeperContainer与Keeper之间关联](#keepercontainer与keeper之间关联)
 - [启动](#启动)
-    - [启动 Zookeeper](#启动-zookeeper)
-    - [启动 Console](#启动-console)
-    - [启动 Meta Server](#启动-meta-server)
-    - [启动 Keeper Container](#启动-keeper-container)
-- [单机启动注意](#单机启动注意)
+    - [**【仅支持】** 在Linux和Mac下运行](#【仅支持】-在linux和mac下运行)
     - [MAC用户特别注意](#mac用户特别注意)
+    - [启动顺序](#启动顺序)
+        - [启动 Zookeeper](#启动-zookeeper)
+        - [启动 Console](#启动-console)
+        - [启动 Meta Server](#启动-meta-server)
+        - [启动 Keeper Container](#启动-keeper-container)
+- [单机启动注意](#单机启动注意)
     - [单机启动方式](#单机启动方式)
 
 <!-- /MarkdownTOC -->
@@ -164,25 +166,8 @@ Keeper Container的端口参见`init_data.sql`中`insert into KEEPERCONTAINER_TB
 
 <a name="启动"></a>
 # 启动
-<a name="启动-zookeeper"></a>
-## 启动 Zookeeper
-请在 https://zookeeper.apache.org / 下载 zookeeper 3.4.8 版本  
-每个数据中心需要对应一个单独的Zookeeper集群
-
-<a name="启动-console"></a>
-## 启动 Console
-进入解压缩后的目录，运行 `scripts/startup.sh` 脚本
-
-<a name="启动-meta-server"></a>
-## 启动 Meta Server
-进入解压缩后的目录，运行 `scripts/startup.sh` 脚本
-
-<a name="启动-keeper-container"></a>
-## 启动 Keeper Container
-进入解压缩后的目录，运行 `scripts/startup.sh` 脚本
-
-<a name="单机启动注意"></a>
-# 单机启动注意
+<a name="【仅支持】-在linux和mac下运行"></a>
+## **【仅支持】** 在Linux和Mac下运行
 <a name="mac用户特别注意"></a>
 ## MAC用户特别注意
 由于在启动脚本中我们会用到gun-sed，进行一些内容替换，使用前请安装gun-sed:  
@@ -204,6 +189,28 @@ Keeper Container的端口参见`init_data.sql`中`insert into KEEPERCONTAINER_TB
     GNU sed home page: <http://www.gnu.org/software/sed/>.
     General help using GNU software: <http://www.gnu.org/gethelp/>.
     E-mail bug reports to: <bug-sed@gnu.org>.
+
+<a name="启动顺序"></a>
+## 启动顺序
+<a name="启动-zookeeper"></a>
+### 启动 Zookeeper
+请在 https://zookeeper.apache.org / 下载 zookeeper 3.4.8 版本  
+每个数据中心需要对应一个单独的Zookeeper集群
+
+<a name="启动-console"></a>
+### 启动 Console
+进入解压缩后的目录，运行 `scripts/startup.sh` 脚本
+
+<a name="启动-meta-server"></a>
+### 启动 Meta Server
+进入解压缩后的目录，运行 `scripts/startup.sh` 脚本
+
+<a name="启动-keeper-container"></a>
+### 启动 Keeper Container
+进入解压缩后的目录，运行 `scripts/startup.sh` 脚本
+
+<a name="单机启动注意"></a>
+# 单机启动注意
 
 <a name="单机启动方式"></a>
 ## 单机启动方式
