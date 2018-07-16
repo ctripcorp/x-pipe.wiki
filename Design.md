@@ -121,11 +121,11 @@
 
 Keeper实现Redis协议，从Redis Master获取数据，并且将获取的数据复制到Slave。
 
-keeper提供部分redis命令：  
+keeper提供部分Redis命令：  
 
 - info  
-和redis的info命令类似，查询当前server服务情况
+和Redis的info命令类似，查询当前server服务情况
 - psync  
-和redis的psync命令类似，用于redis从keeper复制数据
+和Redis的psync命令类似，用于Redis从keeper复制数据
 - role  
-和redis的role命令类似
+和Redis的role命令类似
