@@ -5,13 +5,19 @@
 - [总体设计](#总体设计)
     - [总体设计图](#总体设计图)
     - [角色概述](#角色概述)
+        - [Console](#console)
+        - [Keeper](#keeper)
+        - [Keeper Container](#keeper-container)
+        - [Meta Server](#meta-server)
+        - [Zookeeper](#zookeeper)
+        - [Sentinel](#sentinel)
 - [具体模块功能与设计](#具体模块功能与设计)
-    - [Console](#console)
-    - [Meta Server](#meta-server)
+    - [Console](#console-1)
+    - [Meta Server](#meta-server-1)
         - [功能介绍](#功能介绍)
         - [高可用](#高可用)
     - [KeeperContainer](#keepercontainer)
-    - [Keeper](#keeper)
+    - [Keeper](#keeper-1)
 
 <!-- /MarkdownTOC -->
 
@@ -36,44 +42,58 @@
 [[img/total.jpg]]
 <a name="角色概述"></a>
 ## 角色概述
-- Console  
-    Console主要功能
-    1. 负责整个系统元信息的管理，比如cluster、shard、redis、keeper。
-    1. DR切换，提供操作界面和API执行DR切换功能
-    1. 整个系统监控、报警
-
-- Keeper  
-
-    Keeper主要实现Redis协议，向Redis Master请求数据，并且将数据传播至Slave，用于**用磁盘**缓存redis复制日志以及RDB数据。  
-
-    如果本地数据文件可用，Keeper会尽量复用本地的RDB和日志数据，避免向Redis Master请求RDB，可以保持Redis Master的稳定性。
-
-- Keeper Container  
+<a name="console"></a>
+### Console  
     
-    Keeper Container是Keeper的容器，主要提供增加、查询、删除keeper等功能。一个Keeper Container内部可以放置多个Keeper
+Console主要功能：    
 
-- Meta Server  
+1. 负责整个系统元信息的管理，比如cluster、shard、redis、keeper
+1. DR切换，提供操作界面和API执行DR切换功能
+1. 整个系统监控、报警
 
-    Meta Server主要有两部分功能:
+<a name="keeper"></a>
+### Keeper  
 
-    1. 和Console交互，抓取在Console配置的Meta信息；当Console配置信息变化时，Meta Server负责执行这部分变化。
-    2. 管理单机房内的所有keeper、Redis的 状态，并对异常状态进行纠正。  
-        1. Redis Master变化时，将Active Keeper指向对应Redis Master
-        2. 当Keeper挂掉时，进行Keeper的主从切换
+Keeper主要实现Redis协议，向Redis Master请求数据，并且将数据传播至Slave，用于**用磁盘**缓存redis复制日志以及RDB数据。    
+如果本地数据文件可用，Keeper会尽量复用本地的RDB和日志数据，避免向Redis Master请求RDB，可以保持Redis Master的稳定性。
 
-- Zookeeper  
+<a name="keeper-container"></a>
+### Keeper Container      
+Keeper Container是Keeper的容器，主要提供增加、查询、删除keeper等功能。一个Keeper Container内部可以放置多个Keeper
 
-    每个机房部署一套zookeeper集群，功能：  
+<a name="meta-server"></a>
+### Meta Server  
+
+Meta Server主要有两部分功能:  
+
+1. 和Console交互，抓取在Console配置的Meta信息；当Console配置信息变化时，Meta Server负责执行这部分变化。  
+1. 管理单机房内的所有keeper、Redis的 状态，并对异常状态进行纠正：  
+    + Redis Master变化时，将Active Keeper指向对应Redis Master  
+    + 当Keeper挂掉时，进行Keeper的主从切换
+
+<a name="zookeeper"></a>
+### Zookeeper  
+
+每个机房部署一套zookeeper集群，功能：  
     
-    1. Keeper的Active选举  
-    1. Meta Server的Leader选举
+1. Keeper的Active选举  
+1. Meta Server的Leader选举
+
+<a name="sentinel"></a>
+### Sentinel    
+Sentinel负责Redis自身的高可用。
+
+Sentinel与Meta Server的关联：  
+1. Sentinel负责Redis的高可用，Meta Server负责Keeper的高可用  
+2. Redis进行了主从切换后， Meta Server会自动调整Keeper的状态，保证Keeper可以正确的连接Redis Master
+
 
 
 <a name="具体模块功能与设计"></a>
 # 具体模块功能与设计
-<a name="console"></a>
+<a name="console-1"></a>
 ## Console
-<a name="meta-server"></a>
+<a name="meta-server-1"></a>
 ## Meta Server
 
 <a name="功能介绍"></a>
@@ -116,7 +136,7 @@
 
 - 提供Rest API供Meta Server调用，可以增加、删除Keeper
  
-<a name="keeper"></a>
+<a name="keeper-1"></a>
 ## Keeper
 
 Keeper实现Redis协议，从Redis Master获取数据，并且将获取的数据复制到Slave。
