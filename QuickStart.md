@@ -40,9 +40,10 @@
 
 <a name="依赖的-maven-仓库-jar-包位置"></a>
 ## 依赖的 maven 仓库 jar 包位置
-1. XPipe 所有携程相关的 maven 依赖放置在项目 mvn_repo 分支下  
+1. 清空本地 maven 仓库的 com 和 org 目录
+2. XPipe 所有携程相关的 maven 依赖放置在项目 mvn_repo 分支下  
     git checkout mvn_repo
-1. 将依赖拷贝到本地 maven 仓库  
+3. 在 xpipe 目录下, 运行 `sh install.sh`, 自动将非公共 maven 仓库的依赖装载在本地 maven 系统中 
 
 <a name="某些类无法找到问题处理"></a>
 ## 某些类无法找到问题处理
