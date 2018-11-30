@@ -34,7 +34,7 @@
 <a name="直接下载打包好的zip文件"></a>
 ## 直接下载打包好的zip文件
 
-请到Release下面直接下载： [下载Release包](https://github.com/ctripcorp/x-pipe/releases)
+[下载Release包](https://github.com/ctripcorp/x-pipe/releases)
 
 <a name="使用源码打包"></a>
 ## 使用源码打包
@@ -179,11 +179,12 @@ Keeper Container的端口参见`init_data.sql`中`insert into KEEPERCONTAINER_TB
 ## MAC用户特别注意
 由于在启动脚本中我们会用到gun-sed，进行一些内容替换，使用前请安装gun-sed:  
 安装方式：
+
 	brew install gnu-sed
 	
-安装完成之后，连接到gnu-sed(文件路径中的具体版本参考安装时的版本)：
-	ln /usr/local/Cellar/gnu-sed/4.4/bin/gsed /usr/local/bin/sed
-	
+安装完成之后，link到gnu-sed(文件路径中的具体版本参考安装时的版本)：
+
+	ln /usr/local/Cellar/gnu-sed/4.4/bin/gsed /usr/local/bin/sed	
 
 并且确认安装后的sed版本是OK的：
 
