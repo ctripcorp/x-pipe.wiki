@@ -1,7 +1,8 @@
 <!-- MarkdownTOC -->
 
 - [打包](#打包)
-    - [打包命令](#打包命令)
+    - [直接下载打包好的zip文件](#直接下载打包好的zip文件)
+    - [使用源码打包](#使用源码打包)
 - [配置](#配置)
     - [基础依赖](#基础依赖)
     - [Console](#console)
@@ -30,8 +31,13 @@
 
 <a name="打包"></a>
 # 打包
-<a name="打包命令"></a>
-## 打包命令
+<a name="直接下载打包好的zip文件"></a>
+## 直接下载打包好的zip文件
+
+请到Release下面直接下载： [下载Release包](https://github.com/ctripcorp/x-pipe/releases)
+
+<a name="使用源码打包"></a>
+## 使用源码打包
     mvn clean install -Plocal,package -DskipTests
 看到如下输出，代表打包成功：
 
@@ -53,6 +59,7 @@
     [INFO] redis-keeper-package ............................... SUCCESS [2.918 s]
     [INFO] redis-console-package .............................. SUCCESS [2.825 s]
     [INFO] ------------------------------------------------------------------------
+
 
 <a name="配置"></a>
 # 配置
@@ -81,7 +88,7 @@ meta server依赖于console提供的机房meta信息，如果console初始化没
 ### 基础配置文件
 文件位置： `console/config/xpipe.properties`  
 重点配置项：
-    
+​    
 - metaservers   
     指定各机房 meta server 地址
 - zk.address  
@@ -119,8 +126,8 @@ meta server依赖于console提供的机房meta信息，如果console初始化没
 ### `oy` 机房配置
 在 `oy` 机房服务器解压压缩包，基础配置项和 `jq` 机房类似  
 注意：
-    机房名字需要改成特定机房，
-    如果共享 Zookeeper，`zk.namespace` 需要有不同的配置。
+​    机房名字需要改成特定机房，
+​    如果共享 Zookeeper，`zk.namespace` 需要有不同的配置。
 
 <a name="keeper-container"></a>
 ## Keeper Container
@@ -172,7 +179,11 @@ Keeper Container的端口参见`init_data.sql`中`insert into KEEPERCONTAINER_TB
 ## MAC用户特别注意
 由于在启动脚本中我们会用到gun-sed，进行一些内容替换，使用前请安装gun-sed:  
 安装方式：
-    brew install gnu-sed
+	brew install gnu-sed
+	
+安装完成之后，连接到gnu-sed(文件路径中的具体版本参考安装时的版本)：
+	ln /usr/local/Cellar/gnu-sed/4.4/bin/gsed /usr/local/bin/sed
+	
 
 并且确认安装后的sed版本是OK的：
 
@@ -183,7 +194,7 @@ Keeper Container的端口参见`init_data.sql`中`insert into KEEPERCONTAINER_TB
     License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>.
     This is free software: you are free to change and redistribute it.
     There is NO WARRANTY, to the extent permitted by law.
-
+    
     Written by Jay Fenlason, Tom Lord, Ken Pizzini,
     and Paolo Bonzini.
     GNU sed home page: <http://www.gnu.org/software/sed/>.
