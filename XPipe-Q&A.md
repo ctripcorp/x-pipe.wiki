@@ -19,3 +19,8 @@ XPipe 主要提供跨机房的数据同步和DR切换功能, 暂时没有携带 
 1. com.ctrip.xpipe.redis.keeper.container.KeeperContainerController提供rest接口可以增删keeper
 2. add Keeper后，通过redis-cli发送命令可以控制keeper连接到redis：
    `keeper setstate ACTIVE 127.0.0.1 6379`
+
+## Sentinel怎么启动，怎么管理
+XPipe 中哨兵信息只是配置项, 真实的哨兵需要用户自己启动
+对于哨兵的管理, XPipe 的 console 组件中有监控功能, 能够保证 哨兵对应不同 redis 组的监控和配置是一致的
+哨兵本身的启停, 需要用户自己维护
