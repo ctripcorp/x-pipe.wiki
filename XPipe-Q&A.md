@@ -9,7 +9,7 @@
 举个栗子:
 假设存在两个集群(比如就叫`Cluster-A`, `Cluster-B`), 我们有两个数据中心 `dc-1`/`dc-2`, 完全可以搭建为 `Cluster-A` 的主机房在 `dc-1`, `Cluster-B`的主机房在`dc-2`
 
-## XPipe 怎么定义分片信息
+## XPipe怎么定义分片信息
 XPipe 主要提供跨机房的数据同步和DR切换功能, 暂时没有携带 redis 客户端, 至于 key 怎么分片, 是由用户自身客户端的 sharding 策略决定的, XPipe 中 shard 的概念即是不同的分片
 
 ## 适用的redis版本是什么？需要用携程的那个版本吗？
@@ -24,3 +24,8 @@ XPipe 主要提供跨机房的数据同步和DR切换功能, 暂时没有携带 
 XPipe 中哨兵信息只是配置项, 真实的哨兵需要用户自己启动
 对于哨兵的管理, XPipe 的 console 组件中有监控功能, 能够保证 哨兵对应不同 redis 组的监控和配置是一致的
 哨兵本身的启停, 需要用户自己维护
+
+## 如何访问并使用XPipe中的Redis
+参考 [分片信息](##XPipe怎么定义分片信息)
+对于XPipe来说, 一个 redis cluster 由多组 shard 构成, 每个 shard 包含 1个`master`, 以及多个`slave`(备机房均为 slave).
+对于用户来说, 就是把 key 按照自己的 sharding 策略, 写入到不同的 shard 中, 同时, 使用相同的 sharding 策略到对应的分片读取数据. 这个需要用户自己实现客户端(XPipe 可能会在未来推出自己的客户端)
