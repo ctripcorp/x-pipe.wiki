@@ -11,3 +11,11 @@
 
 ## XPipe 怎么定义分片信息
 XPipe 主要提供跨机房的数据同步和DR切换功能, 暂时没有携带 redis 客户端, 至于 key 怎么分片, 是由用户自身客户端的 sharding 策略决定的, XPipe 中 shard 的概念即是不同的分片
+
+## 适用的redis版本是什么？需要用携程的那个版本吗？
+不用携程的 redis 版本也可以, 推荐使用4.xx 版本, 可以使用 redis 的 psync2.0的新特性
+
+## 如果只需要keeper（且keeper不需要高可用），要怎么打包安装
+1. com.ctrip.xpipe.redis.keeper.container.KeeperContainerController提供rest接口可以增删keeper
+2. add Keeper后，通过redis-cli发送命令可以控制keeper连接到redis：
+   `keeper setstate ACTIVE 127.0.0.1 6379`
