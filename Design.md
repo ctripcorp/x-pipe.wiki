@@ -93,6 +93,22 @@ Sentinel与Meta Server的关联：
 # 具体模块功能与设计
 <a name="console-1"></a>
 ## Console
+
+- Console多机房部署
+- 每个机房分为主备
+    - leader通过zookeeper进行选举，可以进行自动主备切换
+    - 可以通过：http://ip:port/health 进行状态查看
+        + leader对应页面返回码: 200
+        + 非leader对应页面返回码: 404
+        + 负载均衡层部署nginx，配置健康监测页面实现用户访问页面的自动切换
+    - DR切换在leader上进行
+    - 用户正常访问指定在某一特定机房
+        + 出问题时将域名切换到其它机房
+- 多机房之间选举出global leader，用于做一些定时任务
+    + 主要为了避免任务重复做多次
+- 底层状态存储依赖MySQL
+    + MySQL要做到多机房之间的高可用(DBA负责)，真正机房故障时可以将DB切换至其它机房访问
+
 <a name="meta-server-1"></a>
 ## Meta Server
 
