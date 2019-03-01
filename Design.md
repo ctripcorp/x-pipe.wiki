@@ -131,6 +131,13 @@ Sentinel与Meta Server的关联：
 
 <a name="高可用"></a>
 ### 高可用
+
+- 请求处理
+
+    业务http请求到达任一Meta Server都可以工作。
+
+    如果请求的Cluster是当前节点负责的cluster，则当前节点直接处理；如果不是，则Meta Server直接将请求转发至正确的节点，并将结果返回用户端。
+
 - slot(槽)  
     
     Meta Server集群默认有256个槽，每个特定的Cluster会落入某个槽中，每个槽会而且只会被一个Meta Server负责管理。所有Meta Server管理整体256个槽。  
@@ -146,6 +153,7 @@ Sentinel与Meta Server的关联：
 - 高可用
 
     当某一个Meta Server挂掉后，Meta Server Leader会将其所负责的slots转移到其它Meta server。
+
 
 <a name="keepercontainer"></a>
 ## KeeperContainer
