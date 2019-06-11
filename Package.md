@@ -18,6 +18,7 @@
         - [KeeperContainer与Keeper之间关联](#keepercontainer与keeper之间关联)
 - [启动](#启动)
     - [**【仅支持】** 在Linux和Mac下运行](#【仅支持】-在linux和mac下运行)
+    - [不要在 **root** 用户下运行](#不要在-root-用户下运行)
     - [MAC用户特别注意](#mac用户特别注意)
     - [启动顺序](#启动顺序)
         - [启动 Zookeeper](#启动-zookeeper)
@@ -175,6 +176,9 @@ Keeper Container的端口参见`init_data.sql`中`insert into KEEPERCONTAINER_TB
 # 启动
 <a name="【仅支持】-在linux和mac下运行"></a>
 ## **【仅支持】** 在Linux和Mac下运行
+<a name="不要在-root-用户下运行"></a>
+## 不要在 **root** 用户下运行
+否则可能会出现错误：chown: cannot access ‘’: No such file or directory
 <a name="mac用户特别注意"></a>
 ## MAC用户特别注意
 由于在启动脚本中我们会用到gun-sed，进行一些内容替换，使用前请安装gun-sed:  
