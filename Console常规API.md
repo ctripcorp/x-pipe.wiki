@@ -223,7 +223,7 @@
 
 ##### 接口信息
 
-| 接口地址 | /api/sentinels   |
+| 接口地址 | /api/keepercontainer   |
 | -------- | ---------------- |
 | 请求方式 | HTTP / PUT       |
 | 传参方式 | application/json |
