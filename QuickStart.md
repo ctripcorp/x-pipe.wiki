@@ -13,7 +13,7 @@
         - [启动 MetaServer](#启动-metaserver)
         - [启动 KeeperContainer\(一个 KeeperContainer 内可以启动多个 Keeper\)](#启动-keepercontainer一个-keepercontainer-内可以启动多个-keeper)
         - [观察结果](#观察结果)
-    - [docker启动](#docker启动)
+    - [docker-start](#docker-start)
         - [启动准备](#启动准备)
         - [启动](#启动)
         - [验证](#验证)
@@ -202,8 +202,8 @@ Keeper 6100 有三个 slave，6101 是在当前 `oy` 机房的 Backup keeper，6
     repl_backlog_size:2810
     repl_backlog_histlen:2810
 
-<a name="docker启动"></a>
-## docker启动
+<a name="docker-start"></a>
+## docker-start
 <a name="启动准备"></a>
 ### 启动准备
 * 需要提前启动docker进程，且支持docker-compose
