@@ -225,13 +225,13 @@ Keeper 6100 有三个 slave，6101 是在当前 `oy` 机房的 Backup keeper，6
 
 1.执行redis/dockerPackage目录下start-xpipe-container-local.sh脚本
 
-`cd x-pipe/redis/dockerPackage`
-`bash start-xpipe-container-local.sh console-proxy`
+    `cd x-pipe/redis/dockerPackage`  
+    `bash start-xpipe-container-local.sh console-proxy`  
 
 console-proxy为参数mode，代表启动的模式
-    - 1.默认： console+metaserver+keepercontainer
-    - 2.console-checker：console+checker+metaserver+keepercontainer
-    - 3.console-proxy: console+metaserver+keepercontainer+proxy	 
+- 默认： console+metaserver+keepercontainer
+- console-checker：console+checker+metaserver+keepercontainer
+- console-proxy: console+metaserver+keepercontainer+proxy
 
 <a name="验证"></a>
 ### 验证
