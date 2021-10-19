@@ -13,7 +13,11 @@
         - [启动 MetaServer](#启动-metaserver)
         - [启动 KeeperContainer\(一个 KeeperContainer 内可以启动多个 Keeper\)](#启动-keepercontainer一个-keepercontainer-内可以启动多个-keeper)
         - [观察结果](#观察结果)
-
+    - [docker启动](#docker启动)
+        - [启动准备](#启动准备)
+        - [启动](#启动)
+        - [验证](#验证)
+        - [停止](#停止)
 <!-- /MarkdownTOC -->
 
 
@@ -180,6 +184,7 @@ Keeper 6100 有三个 slave，6101 是在当前 `oy` 机房的 Backup keeper，6
     state:ACTIVE
     master_host:127.0.0.1
     master_port:6000
+
     master_link_status:up
     slave_repl_offset:16612
     slave_priority:0
@@ -197,3 +202,33 @@ Keeper 6100 有三个 slave，6101 是在当前 `oy` 机房的 Backup keeper，6
     repl_backlog_size:2810
     repl_backlog_histlen:2810
 
+<a name="docker启动"></a>
+## docker启动
+<a name="启动准备"></a>
+### 启动准备
+* 需要提前启动docker进程，且支持docker-compose
+* 新建一个路径，在该路径下启动（建议）
+<a name="启动"></a>
+### 启动
+* 方式一：启动dockerhub上的镜像
+`/bin/bash -c "$(curl -sSL https://raw.githubusercontent.com/ctripcorp/x-pipe/master/redis/dockerPackage/start-xpipe-container.sh)"`
+启动后的容器分布
+[[img/xpipe-container.jpg]]
+* 方式二：根据最新代码编译本地镜像再启动
+1.下载代码 
+`git clone https://github.com/ctripcorp/x-pipe.git`
+1.执行redis/dockerPackage目录下start-xpipe-container-local.sh脚本
+`cd x-pipe/redis/dockerPackage`
+`bash start-xpipe-container-local.sh console-proxy`
+console-proxy为参数mode，代表启动的模式
+    - 1.默认： console+metaserver+keepercontainer
+    - 2.console-checker：console+checker+metaserver+keepercontainer
+    - 3.console-proxy: console+metaserver+keepercontainer+proxy	 
+
+<a name="验证"></a>
+### 验证
+进入localhost:8079 查看redis集群的相关信息及使用xpipe的相关功能
+
+<a name="停止"></a>
+### 停止
+`docker-compose down`
