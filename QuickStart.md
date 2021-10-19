@@ -211,15 +211,23 @@ Keeper 6100 有三个 slave，6101 是在当前 `oy` 机房的 Backup keeper，6
 <a name="启动"></a>
 ### 启动
 * 方式一：启动dockerhub上的镜像
+
 `/bin/bash -c "$(curl -sSL https://raw.githubusercontent.com/ctripcorp/x-pipe/master/redis/dockerPackage/start-xpipe-container.sh)"`
+
 启动后的容器分布
+
 [[img/xpipe-container.jpg]]
+
 * 方式二：根据最新代码编译本地镜像再启动
 1.下载代码 
+
 `git clone https://github.com/ctripcorp/x-pipe.git`
+
 1.执行redis/dockerPackage目录下start-xpipe-container-local.sh脚本
+
 `cd x-pipe/redis/dockerPackage`
 `bash start-xpipe-container-local.sh console-proxy`
+
 console-proxy为参数mode，代表启动的模式
     - 1.默认： console+metaserver+keepercontainer
     - 2.console-checker：console+checker+metaserver+keepercontainer
