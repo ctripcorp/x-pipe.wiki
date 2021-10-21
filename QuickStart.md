@@ -30,7 +30,8 @@
 ## 启动docker
 * 方式一：启动dockerhub上的镜像
 
-    `/bin/bash -c "$(curl -sSL https://raw.githubusercontent.com/ctripcorp/x-pipe/master/redis/dockerPackage/start-xpipe-container.sh)"`
+    /bin/bash -c "$(curl -sSL https://raw.githubusercontent.com/ctripcorp/x-pipe/master/redis/dockerPackage/start-xpipe-container.sh)"
+
 
 启动后的容器分布
 
@@ -64,7 +65,7 @@
 * 方式二：根据最新代码编译本地镜像再启动
 1.下载代码 
 
-    `git clone https://github.com/ctripcorp/x-pipe.git`  
+    git clone https://github.com/ctripcorp/x-pipe.git
 
 1.执行redis/dockerPackage目录下start-xpipe-container-local.sh脚本
 
