@@ -67,7 +67,6 @@
 1.下载代码 
 
     git clone https://github.com/ctripcorp/x-pipe.git
-    bash start-xpipe-container-local.sh console-proxy
     
 
 1.执行redis/dockerPackage目录下start-xpipe-container-local.sh脚本
