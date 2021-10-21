@@ -32,7 +32,6 @@
 
     /bin/bash -c "$(curl -sSL https://raw.githubusercontent.com/ctripcorp/x-pipe/master/redis/dockerPackage/start-xpipe-container.sh)"
 
-
 启动后的容器分布
 
     执行命令：docker ps -a
