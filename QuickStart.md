@@ -31,6 +31,7 @@
 * 方式一：启动dockerhub上的镜像
 
     /bin/bash -c "$(curl -sSL https://raw.githubusercontent.com/ctripcorp/x-pipe/master/redis/dockerPackage/start-xpipe-container.sh)"
+    
 
 启动后的容器分布
 
