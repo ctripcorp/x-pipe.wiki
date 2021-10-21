@@ -63,9 +63,12 @@
 
 
 * 方式二：根据最新代码编译本地镜像再启动
+
 1.下载代码 
 
     git clone https://github.com/ctripcorp/x-pipe.git
+    bash start-xpipe-container-local.sh console-proxy
+    
 
 1.执行redis/dockerPackage目录下start-xpipe-container-local.sh脚本
 
