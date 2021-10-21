@@ -211,8 +211,7 @@ Keeper 6100 有三个 slave，6101 是在当前 `oy` 机房的 Backup keeper，6
 <a name="启动docker"></a>
 ### 启动docker
 * 方式一：启动dockerhub上的镜像
-
-    /bin/bash -c "$(curl -sSL https://raw.githubusercontent.com/ctripcorp/x-pipe/master/redis/dockerPackage/start-xpipe-container.sh)"
+`/bin/bash -c "$(curl -sSL https://raw.githubusercontent.com/ctripcorp/x-pipe/master/redis/dockerPackage/start-xpipe-container.sh)"`
 
 启动后的容器分布
 
