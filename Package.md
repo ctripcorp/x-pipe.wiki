@@ -1,5 +1,8 @@
 <!-- MarkdownTOC -->
 
+- [docker镜像制作及上传](#docker镜像制作及上传)
+    - [docker镜像制作](#docker镜像制作)
+    - [docker镜像上传](#docker镜像上传)
 - [打包](#打包)
     - [直接下载打包好的zip文件](#直接下载打包好的zip文件)
     - [使用源码打包](#使用源码打包)
@@ -29,6 +32,32 @@
     - [单机启动方式](#单机启动方式)
 
 <!-- /MarkdownTOC -->
+
+<a name="docker镜像制作及上传"></a>
+# docker镜像制作及上传
+<a name="docker镜像制作"></a>
+## docker镜像制作
+
+在xpipe目录下运行make-docker-images.sh即可
+```
+bash redis/dockerPackage/make-docker-images.sh docker_id docker_tag
+```
+- dockerid:表示在dockerhub上申请的用户名，默认是ctripcorpxpipe
+- docker_tag:表示要制作的镜像版本，默认是1.0
+
+<a name="docker镜像上传“></a>
+## docker镜像上传
+1.首先登陆dockerhub
+```
+docker login -u docker_id -p docker_password
+```
+1.上传docker镜像
+```
+ docker push docker_id/xpipe-console:docker_tag
+ docker push docker_id/xpipe-keeper:docker_tag
+ docker push docker_id/xpipe-meta:docker_tag
+ docker push docker_id/xpipe-proxy:docker_tag
+```
 
 <a name="打包"></a>
 # 打包
