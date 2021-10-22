@@ -45,13 +45,13 @@ bash redis/dockerPackage/make-docker-images.sh docker_id docker_tag
 - dockerid:表示在dockerhub上申请的用户名，默认是ctripcorpxpipe
 - docker_tag:表示要制作的镜像版本，默认是1.0
 
-<a name="docker镜像上传“></a>
+<a name="docker镜像上传"></a>
 ## docker镜像上传
 1. 首先登陆dockerhub
 ```
 docker login -u docker_id -p docker_password
 ```
-1. 上传docker镜像
+2. 上传docker镜像
 ```
  docker push docker_id/xpipe-console:docker_tag
  docker push docker_id/xpipe-keeper:docker_tag
