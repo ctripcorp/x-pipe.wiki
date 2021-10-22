@@ -47,11 +47,11 @@ bash redis/dockerPackage/make-docker-images.sh docker_id docker_tag
 
 <a name="docker镜像上传“></a>
 ## docker镜像上传
-1.首先登陆dockerhub
+1. 首先登陆dockerhub
 ```
 docker login -u docker_id -p docker_password
 ```
-1.上传docker镜像
+1. 上传docker镜像
 ```
  docker push docker_id/xpipe-console:docker_tag
  docker push docker_id/xpipe-keeper:docker_tag
