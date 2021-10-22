@@ -42,7 +42,7 @@
 ```
 bash redis/dockerPackage/make-docker-images.sh docker_id docker_tag
 ```
-- dockerid:表示在dockerhub上申请的用户名，默认是ctripcorpxpipe
+- docker_id:表示在dockerhub上申请的用户名，默认是ctripcorpxpipe
 - docker_tag:表示要制作的镜像版本，默认是1.0
 
 <a name="docker镜像上传"></a>
