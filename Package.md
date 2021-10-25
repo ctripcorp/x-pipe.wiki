@@ -52,14 +52,13 @@ bash redis/dockerPackage/make-docker-images.sh ctripcorpxpipe 1.0
 curl -sSL https://raw.githubusercontent.com/ctripcorp/x-pipe/master/redis/dockerPackage/start-xpipe-container.sh
 bash start-xpipe-container.sh ctripcorpxpipe 1.0
 ```
-参数意义同**镜像制作**
-启动后的容器详情参考[启动docker](https://github.com/ctripcorp/x-pipe/wiki/QuickStart#%E5%90%AF%E5%8A%A8docker)
+参数意义同**镜像制作**，启动后的容器详情参考[启动docker](https://github.com/ctripcorp/x-pipe/wiki/QuickStart#%E5%90%AF%E5%8A%A8docker)
 
 <a name="docker镜像上传"></a>
 ## docker镜像上传
 1. 首先登陆dockerhub
 ```
-docker login -u ctripcorpxpipe -p 
+docker login -u ctripcorpxpipe -p
 ```
 2. 上传docker镜像
 ```
