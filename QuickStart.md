@@ -60,7 +60,7 @@
     a877a83287b4   redis:4.0                          "docker-entrypoint.s…"   3 days ago   Up 3 days   0.0.0.0:7679->6379/tcp, :::7679->6379/tcp                                                                                       redis-7679
     d5f85ee0360e   ctripcorpxpipe/xpipe-mysql:2.0     "docker-entrypoint.s…"   3 days ago   Up 3 days   0.0.0.0:3306->3306/tcp, :::3306->3306/tcp, 33060/tcp                                                                            mysql
 
-如果需要启动其他版本，参考**[docker镜像使用](https://github.com/ctripcorp/x-pipe/wiki/Package#docker%E9%95%9C%E5%83%8F%E4%BD%BF%E7%94%A8)**
+如果需要启动其他版本，参考[docker镜像使用](https://github.com/ctripcorp/x-pipe/wiki/Package#docker%E9%95%9C%E5%83%8F%E4%BD%BF%E7%94%A8)
 
 
 * 方式二：根据最新代码编译本地镜像再启动
