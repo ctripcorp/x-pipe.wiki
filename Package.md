@@ -43,8 +43,8 @@
 ```
 bash redis/dockerPackage/make-docker-images.sh ctripcorpxpipe 1.0
 ```
-- ctripcorpxpipe:在本章节都是**docker_id**,表示在dockerhub上申请的用户名，默认是ctripcorpxpipe
-- 1.0:在本章节都是**docker_tag**,表示要制作的镜像版本，默认是1.0
+- ctripcorpxpipe:在本章节都是**docker_id**的默认值,表示在dockerhub上申请的用户名
+- 1.0:在本章节都是**docker_tag**的默认值,表示要制作的镜像版本
 
 <a name="docker镜像使用"></a>
 ## docker镜像使用
