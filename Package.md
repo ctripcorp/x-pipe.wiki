@@ -43,28 +43,28 @@
 ```
 bash redis/dockerPackage/make-docker-images.sh ctripcorpxpipe 1.0
 ```
-- ctripcorpxpipe:是docker_id,表示在dockerhub上申请的用户名，默认是ctripcorpxpipe
-- 1.0:docker_tag,表示要制作的镜像版本，默认是1.0
+- ctripcorpxpipe:是**docker_id**,表示在dockerhub上申请的用户名，默认是ctripcorpxpipe
+- 1.0:**docker_tag**,表示要制作的镜像版本，默认是1.0
 <a name="docker镜像使用"></a>
 ## docker镜像使用
 ```
 curl -sSL https://raw.githubusercontent.com/ctripcorp/x-pipe/master/redis/dockerPackage/start-xpipe-container.sh
 bash start-xpipe-container.sh ctripcorpxpipe 1.0
 ```
-参数意义同镜像制作
+参数意义同**镜像制作**
 
 <a name="docker镜像上传"></a>
 ## docker镜像上传
 1. 首先登陆dockerhub
 ```
-docker login -u docker_id -p docker_password
+docker login -u ctripcorpxpipe -p 
 ```
 2. 上传docker镜像
 ```
- docker push docker_id/xpipe-console:docker_tag
- docker push docker_id/xpipe-keeper:docker_tag
- docker push docker_id/xpipe-meta:docker_tag
- docker push docker_id/xpipe-proxy:docker_tag
+ docker push ctripcorpxpipe/xpipe-console:1.0
+ docker push ctripcorpxpipe/xpipe-keeper:1.0
+ docker push ctripcorpxpipe/xpipe-meta:1.0
+ docker push ctripcorpxpipe/xpipe-proxy:1.0
 ```
 
 <a name="打包"></a>
