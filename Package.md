@@ -45,6 +45,7 @@ bash redis/dockerPackage/make-docker-images.sh ctripcorpxpipe 1.0
 ```
 - ctripcorpxpipe:是**docker_id**,表示在dockerhub上申请的用户名，默认是ctripcorpxpipe
 - 1.0:**docker_tag**,表示要制作的镜像版本，默认是1.0
+
 <a name="docker镜像使用"></a>
 ## docker镜像使用
 ```
@@ -52,6 +53,7 @@ curl -sSL https://raw.githubusercontent.com/ctripcorp/x-pipe/master/redis/docker
 bash start-xpipe-container.sh ctripcorpxpipe 1.0
 ```
 参数意义同**镜像制作**
+启动后的容器详情参考[启动docker](https://github.com/ctripcorp/x-pipe/wiki/QuickStart#%E5%90%AF%E5%8A%A8docker)
 
 <a name="docker镜像上传"></a>
 ## docker镜像上传
