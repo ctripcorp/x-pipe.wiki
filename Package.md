@@ -2,6 +2,7 @@
 
 - [docker镜像制作及上传](#docker镜像制作及上传)
     - [docker镜像制作](#docker镜像制作)
+    - [docker镜像使用](#docker镜像使用)
     - [docker镜像上传](#docker镜像上传)
 - [打包](#打包)
     - [直接下载打包好的zip文件](#直接下载打包好的zip文件)
@@ -40,10 +41,17 @@
 
 在xpipe目录下运行make-docker-images.sh即可
 ```
-bash redis/dockerPackage/make-docker-images.sh docker_id docker_tag
+bash redis/dockerPackage/make-docker-images.sh ctripcorpxpipe 1.0
 ```
-- docker_id:表示在dockerhub上申请的用户名，默认是ctripcorpxpipe
-- docker_tag:表示要制作的镜像版本，默认是1.0
+- ctripcorpxpipe:是docker_id,表示在dockerhub上申请的用户名，默认是ctripcorpxpipe
+- 1.0:docker_tag,表示要制作的镜像版本，默认是1.0
+<a name="docker镜像使用"></a>
+## docker镜像使用
+```
+curl -sSL https://raw.githubusercontent.com/ctripcorp/x-pipe/master/redis/dockerPackage/start-xpipe-container.sh
+bash start-xpipe-container.sh ctripcorpxpipe 1.0
+```
+参数意义同镜像制作
 
 <a name="docker镜像上传"></a>
 ## docker镜像上传
