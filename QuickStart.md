@@ -113,13 +113,13 @@ root@c568933bae57:/data# redis-cli -h 172.19.0.13
 ![延迟监控](img/delay_montoring.jpg)
 
 - 迁移功能
-    - 1.在cluster_list页面找到该cluster，点击迁移
+1. 在cluster_list页面找到该cluster，点击迁移
 ![开始迁移](img/click_migrating.jpg)
-    - 2.选择待迁移cluster和目标机房
+1. 选择待迁移cluster和目标机房
 ![选择cluster和目标机房](img/migration_config.jpg)
-    - 3.执行迁移
+1. 执行迁移
 ![执行迁移](img/perform_migration.jpg)
-    - 4.查看迁移是否成功
+1. 查看迁移是否成功
 ![查看迁移是否成功](img/migrate_successful.jpg)
 
 
