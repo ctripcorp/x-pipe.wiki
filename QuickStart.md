@@ -1,4 +1,4 @@
-<!-- MarkdownTOC -->
+``<!-- MarkdownTOC -->
 - [docker-start](#docker-start)
     - [启动准备](#启动准备)
     - [启动docker](#启动docker)
@@ -79,19 +79,13 @@
 
 测试master中数据是否能同步到备机房redis
     1. 随机进入一台redis容器
-``` 
-docker exec -ti redis-6379 bash 
-```
+`docker exec -ti redis-6379 bash `
     1. 连接主机房master redis 并添加数据后退出
-```
-redis-cli -h 172.19.0.10
-set test1 12345
-```
+`redis-cli -h 172.19.0.10
+set test1 12345`
     1. 连接备机房slave redis 获取数据成功后退出
-```
-redis-cli -h 172.19.0.13
-get test1
-```
+`redis-cli -h 172.19.0.13
+get test1`
    - 例子 
 ```
 song@ubuntu:~/yusong/code/test$ docker exec -ti redis-6379 bash 
