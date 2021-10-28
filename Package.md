@@ -39,8 +39,14 @@
 <a name="docker镜像制作"></a>
 ## docker镜像制作
 
-在xpipe目录下运行make-docker-images.sh即可
+1. 下载xpipe代码
 ```
+git clone https://github.com/ctripcorp/x-pipe.git
+```
+
+1. 在xpipe目录下运行make-docker-images.sh即可
+```
+cd x-xpipe
 bash redis/dockerPackage/make-docker-images.sh ctripcorpxpipe 1.0
 ```
 - ctripcorpxpipe:在本章节都是**docker_id**的默认值,表示在dockerhub上申请的用户名
