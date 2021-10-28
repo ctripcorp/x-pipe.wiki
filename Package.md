@@ -67,6 +67,7 @@ bash start-xpipe-container.sh ctripcorpxpipe 1.0 console-proxy
     - console-proxy: console+metaserver+keepercontainer+proxy(默认)
 
 启动后的容器分布详情参考[启动docker](https://github.com/ctripcorp/x-pipe/wiki/QuickStart#%E5%90%AF%E5%8A%A8docker)
+功能验证参考[docker验证](https://github.com/ctripcorp/x-pipe/wiki/QuickStart#%E9%AA%8C%E8%AF%81)
 
 <a name="docker镜像上传"></a>
 ## docker镜像上传
