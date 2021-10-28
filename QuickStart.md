@@ -67,32 +67,47 @@
     180a2255d038   redis:4.0                          "docker-entrypoint.s…"   3 days ago   Up 3 days   0.0.0.0:7579->6379/tcp, :::7579->6379/tcp                                                                                       redis-7579
     a877a83287b4   redis:4.0                          "docker-entrypoint.s…"   3 days ago   Up 3 days   0.0.0.0:7679->6379/tcp, :::7679->6379/tcp                                                                                       redis-7679
 
-如果需要启动其他版本，参考[docker镜像使用](https://github.com/ctripcorp/x-pipe/wiki/Package#docker%E9%95%9C%E5%83%8F%E4%BD%BF%E7%94%A8)
 
 
 * 方式二：根据最新代码编译本地镜像再启动
 
-1.下载代码 
-
-    git clone https://github.com/ctripcorp/x-pipe.git
-    
-
-1.执行redis/dockerPackage目录下start-xpipe-container-local.sh脚本
-
-    cd x-pipe/redis/dockerPackage
-    bash start-xpipe-container-local.sh console-proxy
-
-console-proxy为参数mode，代表启动的模式
-- 默认： console+metaserver+keepercontainer
-- console-checker：console+checker+metaserver+keepercontainer
-- console-proxy: console+metaserver+keepercontainer+proxy
+如果需要启动其他版本，参考[docker镜像使用](https://github.com/ctripcorp/x-pipe/wiki/Package#docker%E9%95%9C%E5%83%8F%E4%BD%BF%E7%94%A8)
 
 <a name="验证"></a>
 ## 验证
-进入localhost:8079 查看redis集群的相关信息及使用xpipe的相关功能
+- 数据复制
+
+测试master中数据是否能同步到备机房redis
+```
+song@ubuntu:~/yusong/code/test$ docker exec -ti redis-6379 bash 
+root@c568933bae57:/data# redis-cli -h 172.19.0.10
+172.19.0.10:6379> set test1 12345
+OK
+172.19.0.10:6379> exit
+root@c568933bae57:/data# redis-cli -h 172.19.0.13
+172.19.0.13:6379> get test1
+"12345"
+172.19.0.13:6379> exit
+```
+
+- 延迟监测
+
+启动浏览器，进入```localhost:8079/#/cluster_dc_shards/cluster1 ```查看各个redis的状态指示均为绿色
+![延迟监控](img/delay_montoring.jpg)
+
+- 迁移功能
+    - 1.在cluster_list页面找到该cluster，点击迁移
+![开始迁移](img/click_migrating.jpg)
+    - 2.选择待迁移cluster和目标机房
+![选择cluster和目标机房](img/migration_config.jpg)
+    - 3.执行迁移
+![执行迁移](img/perform_migration.jpg)
+    - 4.查看迁移是否成功
+![查看迁移是否成功](img/migrate_successful.jpg)
+
 
 <a name="停止"></a>
-### 停止
+## 停止
     docker-compose down
 
 <a name="项目导入"></a>
