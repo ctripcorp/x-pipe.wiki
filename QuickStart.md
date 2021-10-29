@@ -71,7 +71,7 @@
 
 * 方式二：根据最新代码编译本地镜像再启动
 
-如果需要启动其他版本，参考[docker镜像使用](https://github.com/ctripcorp/x-pipe/wiki/Package#docker%E9%95%9C%E5%83%8F%E4%BD%BF%E7%94%A8)
+如果需要启动自定义版本，参考[docker镜像使用](https://github.com/ctripcorp/x-pipe/wiki/Package#docker%E9%95%9C%E5%83%8F%E4%BD%BF%E7%94%A8)
 
 <a name="验证"></a>
 ## 验证
