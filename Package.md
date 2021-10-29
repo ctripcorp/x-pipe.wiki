@@ -66,7 +66,7 @@ bash redis/dockerPackage/make-docker-images.sh ctripcorpxpipe 1.0
 <a name="docker镜像使用"></a>
 ## docker镜像使用
 ```
-curl -sSL https://raw.githubusercontent.com/ctripcorp/x-pipe/master/redis/dockerPackage/start-xpipe-container.sh
+curl -sOSL https://raw.githubusercontent.com/ctripcorp/x-pipe/master/redis/dockerPackage/start-xpipe-container.sh
 bash start-xpipe-container.sh ctripcorpxpipe 1.0 console-proxy
 ```
 参数列表：
