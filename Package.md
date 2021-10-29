@@ -60,7 +60,7 @@ bash redis/dockerPackage/make-docker-images.sh ctripcorpxpipe 1.0
     ctripcorpxpipe/xpipe-proxy     1.0       2482005982e4   6 days ago      748MB    
     ctripcorpxpipe/xpipe-keeper    1.0       b8672c15c8de   6 days ago      734MB
     ctripcorpxpipe/xpipe-console   1.0       62e4ed6d4710   6 days ago      734MB
-    ctripcorpxpipe/xpipe-mysql     2.0       aed556dd9bd5   2 weeks ago     448MB
+    ctripcorpxpipe/xpipe-meta      1.0       e2c600160ee4   6 days ago      735MB
 ```
 
 <a name="docker镜像使用"></a>
