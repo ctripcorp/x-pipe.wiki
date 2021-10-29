@@ -52,6 +52,17 @@ bash redis/dockerPackage/make-docker-images.sh ctripcorpxpipe 1.0
 - ctripcorpxpipe:在本章节都是**docker_id**的默认值,表示在dockerhub上申请的用户名
 - 1.0:在本章节都是**docker_tag**的默认值,表示要制作的镜像版本
 
+制作好的镜像可在本地查看
+```
+    执行命令：docker images
+
+    REPOSITORY                     TAG       IMAGE ID       CREATED         SIZE
+    ctripcorpxpipe/xpipe-proxy     1.0       2482005982e4   6 days ago      748MB    
+    ctripcorpxpipe/xpipe-keeper    1.0       b8672c15c8de   6 days ago      734MB
+    ctripcorpxpipe/xpipe-console   1.0       62e4ed6d4710   6 days ago      734MB
+    ctripcorpxpipe/xpipe-mysql     2.0       aed556dd9bd5   2 weeks ago     448MB
+```
+
 <a name="docker镜像使用"></a>
 ## docker镜像使用
 ```
