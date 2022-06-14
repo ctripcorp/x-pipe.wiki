@@ -1,5 +1,9 @@
 <!-- MarkdownTOC -->
 
+- [docker镜像制作及上传](#docker镜像制作及上传)
+    - [docker镜像制作](#docker镜像制作)
+    - [docker镜像使用](#docker镜像使用)
+    - [docker镜像上传](#docker镜像上传)
 - [打包](#打包)
     - [直接下载打包好的zip文件](#直接下载打包好的zip文件)
     - [使用源码打包](#使用源码打包)
@@ -29,6 +33,66 @@
     - [单机启动方式](#单机启动方式)
 
 <!-- /MarkdownTOC -->
+
+<a name="docker镜像制作及上传"></a>
+# docker镜像制作及上传
+<a name="docker镜像制作"></a>
+## docker镜像制作
+
+1. 下载xpipe代码
+```
+git clone https://github.com/ctripcorp/x-pipe.git
+```
+
+1. 在xpipe目录下运行make-docker-images.sh即可
+```
+cd x-xpipe
+bash redis/dockerPackage/make-docker-images.sh ctripcorpxpipe 1.0
+```
+- ctripcorpxpipe:在本章节都是**docker_id**的默认值,表示在dockerhub上申请的用户名
+- 1.0:在本章节都是**docker_tag**的默认值,表示要制作的镜像版本
+
+制作好的镜像可在本地查看
+```
+    执行命令：docker images
+
+    REPOSITORY                     TAG       IMAGE ID       CREATED         SIZE
+    ctripcorpxpipe/xpipe-proxy     1.0       2482005982e4   6 days ago      748MB    
+    ctripcorpxpipe/xpipe-keeper    1.0       b8672c15c8de   6 days ago      734MB
+    ctripcorpxpipe/xpipe-console   1.0       62e4ed6d4710   6 days ago      734MB
+    ctripcorpxpipe/xpipe-meta      1.0       e2c600160ee4   6 days ago      735MB
+```
+
+<a name="docker镜像使用"></a>
+## docker镜像使用
+```
+curl -sOSL https://raw.githubusercontent.com/ctripcorp/x-pipe/master/redis/dockerPackage/start-xpipe-container.sh
+bash start-xpipe-container.sh ctripcorpxpipe 1.0 console-proxy
+```
+参数列表：
+- ctripcorpxpipe:**docker_id**
+- 1.0:**docker_tag**
+- console-proxy:参数**mode**，代表启动的模式
+    - console： console+metaserver+keepercontainer
+    - console-checker：console+checker+metaserver+keepercontainer
+    - console-proxy: console+metaserver+keepercontainer+proxy(默认)
+
+启动后的容器分布详情参考[启动docker](https://github.com/ctripcorp/x-pipe/wiki/QuickStart#%E5%90%AF%E5%8A%A8docker)
+功能验证参考[docker验证](https://github.com/ctripcorp/x-pipe/wiki/QuickStart#%E9%AA%8C%E8%AF%81)
+
+<a name="docker镜像上传"></a>
+## docker镜像上传
+1. 首先登陆dockerhub，登陆自己的dockerId，替换携程账号（ctripcorpxpipe）
+```
+docker login -u ctripcorpxpipe -p
+```
+2. 上传docker镜像
+```
+ docker push ctripcorpxpipe/xpipe-console:1.0
+ docker push ctripcorpxpipe/xpipe-keeper:1.0
+ docker push ctripcorpxpipe/xpipe-meta:1.0
+ docker push ctripcorpxpipe/xpipe-proxy:1.0
+```
 
 <a name="打包"></a>
 # 打包

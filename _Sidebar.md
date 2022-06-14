@@ -1,5 +1,5 @@
 # [Quick Start](QuickStart)
 # [打包与安装](Package)
 # [系统设计](Design)
-# [双向复制](Crdt)
+# [双向复制](master-master-replication)
 # [问题汇总](https://github.com/ctripcorp/x-pipe/wiki/XPipe-Q&A)

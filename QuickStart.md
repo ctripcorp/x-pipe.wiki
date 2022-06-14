@@ -1,5 +1,9 @@
 <!-- MarkdownTOC -->
-
+- [docker-start](#docker-start)
+    - [启动准备](#启动准备)
+    - [启动docker](#启动docker)
+    - [验证](#验证)
+    - [停止](#停止)
 - [项目导入](#项目导入)
     - [项目代码简介](#项目代码简介)
     - [依赖的 maven 仓库 jar 包位置](#依赖的-maven-仓库-jar-包位置)
@@ -13,9 +17,117 @@
         - [启动 MetaServer](#启动-metaserver)
         - [启动 KeeperContainer\(一个 KeeperContainer 内可以启动多个 Keeper\)](#启动-keepercontainer一个-keepercontainer-内可以启动多个-keeper)
         - [观察结果](#观察结果)
-
 <!-- /MarkdownTOC -->
 
+
+<a name="docker-start"></a>
+# docker-start
+<a name="启动准备"></a>
+## 启动准备
+* 需要提前启动docker进程，且支持docker-compose
+* 新建一个路径，在该路径下启动（建议）
+<a name="启动docker"></a>
+## 启动docker
+* 方式一：启动dockerhub上的镜像
+```
+/bin/bash -c "$(curl -sSL https://raw.githubusercontent.com/ctripcorp/x-pipe/master/redis/dockerPackage/start-xpipe-container.sh)"
+```  
+
+启动后的容器分布
+
+    执行命令：docker ps -a
+
+    CONTAINER ID   IMAGE                              COMMAND                  CREATED      STATUS      PORTS                                                                                                                          NAMES
+    1e77491414a9   ctripcorpxpipe/xpipe-console:1.0   "docker-entrypoint.sh"   3 days ago   Up 3 days   0.0.0.0:8079->8080/tcp, :::8079->8080/tcp                                                                                       consolejq
+    6694f9eff0ad   ctripcorpxpipe/xpipe-console:1.0   "docker-entrypoint.sh"   3 days ago   Up 3 days   0.0.0.0:8081->8080/tcp, :::8081->8080/tcp                                                                                       consoleoy
+	
+    aa0d109c7aae   ctripcorpxpipe/xpipe-meta:1.0      "docker-entrypoint.sh"   3 days ago   Up 3 days   0.0.0.0:9747->8080/tcp, :::9747->8080/tcp                                                                                       metajq
+    0c6cb6dfe51f   ctripcorpxpipe/xpipe-meta:1.0      "docker-entrypoint.sh"   3 days ago   Up 3 days   0.0.0.0:9748->8080/tcp, :::9748->8080/tcp                                                                                       metaoy
+	
+    0e0f78ae096d   ctripcorpxpipe/xpipe-keeper:1.0    "docker-entrypoint.sh"   3 days ago   Up 3 days   0.0.0.0:7080->8080/tcp, :::7080->8080/tcp                                                                                       keeperjq1
+    16c5fdd14a5e   ctripcorpxpipe/xpipe-keeper:1.0    "docker-entrypoint.sh"   3 days ago   Up 3 days   0.0.0.0:7081->8080/tcp, :::7081->8080/tcp                                                                                       keeperjq2
+    1915292f3a7f   ctripcorpxpipe/xpipe-keeper:1.0    "docker-entrypoint.sh"   3 days ago   Up 3 days   0.0.0.0:7180->8080/tcp, :::7180->8080/tcp                                                                                       keeperoy1
+    0c885945d8f3   ctripcorpxpipe/xpipe-keeper:1.0    "docker-entrypoint.sh"   3 days ago   Up 3 days   0.0.0.0:7181->8080/tcp, :::7181->8080/tcp                                                                                       keeperoy2
+	
+	15062ab45feb   ctripcorpxpipe/xpipe-proxy:1.0     "docker-entrypoint.sh"   3 days ago   Up 3 days   0.0.0.0:19079->80/tcp, :::19079->80/tcp, 0.0.0.0:19442->443/tcp, :::19442->443/tcp, 0.0.0.0:8092->8080/tcp, :::8092->8080/tcp   proxyjq
+    ed38daf8e71e   ctripcorpxpipe/xpipe-proxy:1.0     "docker-entrypoint.sh"   3 days ago   Up 3 days   0.0.0.0:19081->80/tcp, :::19081->80/tcp, 0.0.0.0:19444->443/tcp, :::19444->443/tcp, 0.0.0.0:8091->8080/tcp, :::8091->8080/tcp   proxyoy
+	
+    d0e811ea5d3d   zookeeper                          "/docker-entrypoint.…"   3 days ago   Up 3 days   2888/tcp, 3888/tcp, 0.0.0.0:2181->2181/tcp, :::2181->2181/tcp, 8080/tcp                                                         zoo1
+	41381b5bd3a9   zookeeper                          "/docker-entrypoint.…"   3 days ago   Up 3 days   2888/tcp, 3888/tcp, 8080/tcp, 0.0.0.0:2182->2181/tcp, :::2182->2181/tcp                                                         zoo2
+	
+    d5f85ee0360e   ctripcorpxpipe/xpipe-mysql:2.0     "docker-entrypoint.s…"   3 days ago   Up 3 days   0.0.0.0:3306->3306/tcp, :::3306->3306/tcp, 33060/tcp                                                                            mysql
+	
+    ba2b64f10700   redis:4.0                          "docker-entrypoint.s…"   3 days ago   Up 3 days   0.0.0.0:6379->6379/tcp, :::6379->6379/tcp                                                                                       redis-6379
+    4687df7ac486   redis:4.0                          "docker-entrypoint.s…"   3 days ago   Up 3 days   0.0.0.0:6479->6379/tcp, :::6479->6379/tcp                                                                                       redis-6479
+    58cfdf41284a   redis:4.0                          "docker-entrypoint.s…"   3 days ago   Up 3 days   0.0.0.0:6579->6379/tcp, :::6579->6379/tcp                                                                                       redis-6579
+    d180471bb010   redis:4.0                          "docker-entrypoint.s…"   3 days ago   Up 3 days   0.0.0.0:6679->6379/tcp, :::6679->6379/tcp                                                                                       redis-6679
+	
+    4539be899dd3   redis:4.0                          "docker-entrypoint.s…"   3 days ago   Up 3 days   0.0.0.0:7379->6379/tcp, :::7379->6379/tcp                                                                                       redis-7379
+    dcf1b8079c1e   redis:4.0                          "docker-entrypoint.s…"   3 days ago   Up 3 days   0.0.0.0:7479->6379/tcp, :::7479->6379/tcp                                                                                       redis-7479	
+    180a2255d038   redis:4.0                          "docker-entrypoint.s…"   3 days ago   Up 3 days   0.0.0.0:7579->6379/tcp, :::7579->6379/tcp                                                                                       redis-7579
+    a877a83287b4   redis:4.0                          "docker-entrypoint.s…"   3 days ago   Up 3 days   0.0.0.0:7679->6379/tcp, :::7679->6379/tcp                                                                                       redis-7679
+
+
+
+* 方式二：根据最新代码编译本地镜像再启动
+
+如果需要启动自定义版本，参考[docker镜像使用](https://github.com/ctripcorp/x-pipe/wiki/Package#docker%E9%95%9C%E5%83%8F%E4%BD%BF%E7%94%A8)
+
+<a name="验证"></a>
+## 验证
+- 数据复制
+
+测试master中数据是否能同步到备机房redis
+
+1. 如果本地未安装reids， 则随机进入一台redis容器
+
+    `docker exec -ti redis-6379 bash `
+
+1. 连接主机房master redis 并添加数据后退出
+
+    `redis-cli -h 172.19.0.10
+
+    set test1 12345`
+
+1. 连接备机房slave redis 获取数据成功后退出
+
+    `redis-cli -h 172.19.0.13
+
+    get test1`
+
+1. 例子 
+
+```
+song@ubuntu:~/yusong/code/test$ docker exec -ti redis-6379 bash 
+root@c568933bae57:/data# redis-cli -h 172.19.0.10
+172.19.0.10:6379> set test1 12345
+OK
+172.19.0.10:6379> exit
+root@c568933bae57:/data# redis-cli -h 172.19.0.13
+172.19.0.13:6379> get test1
+"12345"
+172.19.0.13:6379> exit
+```
+
+- 延迟监测
+
+启动浏览器，进入```localhost:8079/#/cluster_dc_shards/cluster1 ```查看各个redis的状态指示均为绿色
+![延迟监控](img/delay_montoring.jpg)
+
+- 迁移功能
+1. 在cluster_list页面找到该cluster，点击迁移
+![开始迁移](img/click_migrating.jpg)
+1. 选择待迁移cluster和目标机房
+![选择cluster和目标机房](img/migration_config.jpg)
+1. 执行迁移
+![执行迁移](img/perform_migration.jpg)
+1. 查看迁移是否成功
+![查看迁移是否成功](img/migrate_successful.jpg)
+
+
+<a name="停止"></a>
+## 停止
+    docker-compose down
 
 <a name="项目导入"></a>
 # 项目导入
@@ -180,6 +292,7 @@ Keeper 6100 有三个 slave，6101 是在当前 `oy` 机房的 Backup keeper，6
     state:ACTIVE
     master_host:127.0.0.1
     master_port:6000
+
     master_link_status:up
     slave_repl_offset:16612
     slave_priority:0
@@ -196,4 +309,3 @@ Keeper 6100 有三个 slave，6101 是在当前 `oy` 机房的 Backup keeper，6
     master_repl_offset:16612
     repl_backlog_size:2810
     repl_backlog_histlen:2810
-

@@ -1,7 +1,8 @@
 
 # 整体架构
 ## 架构图
-    [[img/crdt-arch.png]]
+
+[[img/crdt-arch.png]]
 ## 模块概述
 - XPipe
     - Console
@@ -17,7 +18,9 @@
     - [crdt-module](https://github.com/ctripcorp/crdt-module)  
         双向复制数据结构部分，实现双向复制的所有数据结构
 # QuickStart
-# 参考文章
+ # 参考文章
+- CRDT介绍  
+    [A comprehensive study of Convergent and Commutative Replicated Data Types](https://hal.inria.fr/inria-00555588/document)
 - [携程Redis跨IDC多向同步实践](https://mp.weixin.qq.com/s/jb_NnI6pnvJ2eWO6HUrWHg)
 - [五大实例详解，携程 Redis 跨机房双向同步实践
 ](https://mp.weixin.qq.com/s/54RX6nSGLBZJxQoaADf6Jw)
