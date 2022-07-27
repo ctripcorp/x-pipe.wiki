@@ -18,6 +18,27 @@
     - [crdt-module](https://github.com/ctripcorp/crdt-module)  
         双向复制数据结构部分，实现双向复制的所有数据结构
 # QuickStart
+    - 内核部分(XRedis-CRDT/crdt-module)
+        1. 假设工作目录位于workspace, 下载源码于以下位置
+            - workspace/xredis-crdt
+            - workspace/crdt-module
+        1. cd  workspace/xredis-crdt
+        1. sh start.sh
+            此步骤编译并且启动了两个互相复制的master
+            redis-6379   <--->  redis-6379
+            - 测试双向复制
+            redis-cli  -p 6379 set a b
+            OK
+            redis-cli -p 6579 get a
+            "b"
+            redis-cli -p 6579 set a  c
+            OK
+            redis-cli  -p 6379 get a
+            "c"
+            
+
+
+    
  # 参考文章
 - CRDT介绍  
     [A comprehensive study of Convergent and Commutative Replicated Data Types](https://hal.inria.fr/inria-00555588/document)
